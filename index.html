@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="site.title">Cabinet Dentaire AURORA — Dr. Karim Haddad</title>
+  <meta name="description" content="Cabinet Dentaire AURORA à Tunis. Dr. Karim Haddad — Chirurgien-Dentiste. Soins dentaires de haute précision, implantologie, esthétique et orthodontie.">
+
+  <!-- Google Fonts: Plus Jakarta Sans, Outfit, IBM Plex Sans Arabic, Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS pour la carte de Tunis -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+  <!-- Stylesheet du projet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. Header & Navigation Principale
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-container">
+      <!-- Logo AURORA -->
+      <a href="#hero" class="site-logo" aria-label="Cabinet Dentaire AURORA">
+        <span class="logo-main">AURORA<span>.</span></span>
+        <span class="logo-sub" data-i18n="site.tagline">Cabinet Dentaire</span>
+      </a>
+
+      <!-- Navigation Desktop & Mobile -->
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <a href="#hero" class="nav-link active" data-i18n="nav.home">Accueil</a>
+        <a href="#specialties" class="nav-link" data-i18n="nav.specialties">Spécialités</a>
+        <a href="#doctor" class="nav-link" data-i18n="nav.doctor">Médecin</a>
+        <a href="#experience" class="nav-link" data-i18n="nav.approach">Approche</a>
+        <a href="#results" class="nav-link" data-i18n="nav.results">Résultats</a>
+        <a href="#cabinet" class="nav-link" data-i18n="nav.clinic">Cabinet</a>
+        <a href="#appointment" class="nav-link" data-i18n="nav.appointment">Rendez-vous</a>
+        <a href="#hours" class="nav-link" data-i18n="nav.hours">Horaires</a>
+        <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+        <a href="#appointment" class="btn btn-primary nav-mobile-cta" data-open-modal="appointment" data-i18n="nav.cta">Prendre rendez-vous</a>
+      </nav>
+
+      <!-- Actions Header : Switch Langue & CTA RDV -->
+      <div class="header-actions">
+        <!-- Bouton Sélecteur de Langue Dynamique (FR / AR) -->
+        <button class="lang-toggle-btn" id="lang-toggle-btn" aria-label="Changer de langue">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span id="lang-switch-text">عربي</span>
+        </button>
+
+        <!-- CTA Header -->
+        <a href="#appointment" class="btn btn-primary header-cta-btn" data-open-modal="appointment" data-i18n="nav.cta">
+          Prendre rendez-vous
+        </a>
+
+        <!-- Burger Mobile -->
+        <button class="mobile-toggle" id="mobile-menu-toggle" aria-label="Ouvrir le menu de navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. Hero Section
+       ======================================================================== -->
+  <section class="hero-section" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Contenu Texte Hero -->
+        <div class="hero-content reveal-on-scroll">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span data-i18n="hero.badge">Dentisterie moderne & soins d'excellence • Tunis</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="hero.title">
+            Un sourire qui vous ressemble.
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Au Cabinet Dentaire AURORA, nous plaçons l'écoute, la précision et le confort au cœur de chaque prise en charge.
+          </p>
+
+          <!-- Puces de prestations rapides (Inspiré de la maquette de référence) -->
+          <div class="hero-chips-bar">
+            <span class="hero-chip-pill">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="specialties.s1.title">Soins dentaires</span>
+            </span>
+            <span class="hero-chip-pill">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="specialties.s2.title">Esthétique dentaire</span>
+            </span>
+            <span class="hero-chip-pill">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="specialties.s3.title">Implantologie</span>
+            </span>
+            <span class="hero-chip-pill">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="specialties.s4.title">Orthodontie</span>
+            </span>
+            <span class="hero-chip-pill">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="specialties.s6.title">Soins dentaires pour enfants</span>
+            </span>
+          </div>
+
+          <div class="hero-ctas">
+            <a href="#appointment" class="btn btn-primary" data-open-modal="appointment">
+              <span data-i18n="hero.btn.book">Prendre rendez-vous</span>
+              <svg class="icon-arrow-flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#cabinet" class="btn btn-outline-white" data-i18n="hero.btn.discover">
+              Découvrir le cabinet
+            </a>
+          </div>
+
+          <!-- Points forts Hero -->
+          <div class="hero-highlights">
+            <div class="hero-highlight-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <span data-i18n="hero.highlight1">Équipements de pointe</span>
+            </div>
+            <div class="hero-highlight-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <span data-i18n="hero.highlight2">Cadre serein & lumineux</span>
+            </div>
+            <div class="hero-highlight-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <span data-i18n="hero.highlight3">Prise en charge personnalisée</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badge Praticien & Prestations Flottantes (Inspiré de la maquette) -->
+        <div class="hero-floating-box reveal-on-scroll">
+          <div class="hero-doc-card">
+            <div class="hero-doc-avatar">
+              <img src="assets/images/dr-karim-haddad.jpg" alt="Dr. Karim Haddad" width="70" height="70">
+            </div>
+            <div class="hero-doc-meta">
+              <strong>Dr. Karim Haddad</strong>
+              <span data-i18n="doctor.role">Dr. Karim Haddad — Chirurgien-Dentiste</span>
+              <div class="hero-doc-loc">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span data-i18n="hero.location.badge">Tunis, Tunisie</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-chips-list">
+            <span class="hero-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="specialties.s1.title">Soins dentaires</span>
+            </span>
+            <span class="hero-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="specialties.s2.title">Esthétique dentaire</span>
+            </span>
+            <span class="hero-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="specialties.s3.title">Implantologie</span>
+            </span>
+            <span class="hero-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="specialties.s4.title">Orthodontie</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. Nos Spécialités Dentaires (6 domaines - Icônes Ligne Fine)
+       ======================================================================== -->
+  <section class="specialties-section section-padding" id="specialties">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag" data-i18n="specialties.tag">Nos Domaines d'Intervention</span>
+        <h2 class="section-title" data-i18n="specialties.title">Nos spécialités dentaires</h2>
+        <p class="section-desc" data-i18n="specialties.subtitle">
+          Des soins complets alliant précision technique, technologies modernes et approche humaine et bienveillante.
+        </p>
+      </div>
+
+      <div class="specialties-grid">
+        <!-- Spécialité 1 : Soins dentaires -->
+        <div class="specialty-card reveal-on-scroll">
+          <div class="specialty-header">
+            <div class="specialty-icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </div>
+            <span class="specialty-num">01</span>
+          </div>
+          <h3 class="specialty-title" data-i18n="specialties.s1.title">Soins dentaires</h3>
+          <span class="specialty-sub" data-i18n="specialties.s1.sub">Dentisterie conservatrice & préventive</span>
+          <p class="specialty-desc" data-i18n="specialties.s1.desc">
+            Traitement des caries, dévitalisation, détartrage approfondi et soins conservateurs pour préserver la santé naturelle de vos dents.
+          </p>
+        </div>
+
+        <!-- Spécialité 2 : Esthétique dentaire -->
+        <div class="specialty-card reveal-on-scroll">
+          <div class="specialty-header">
+            <div class="specialty-icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <span class="specialty-num">02</span>
+          </div>
+          <h3 class="specialty-title" data-i18n="specialties.s2.title">Esthétique dentaire</h3>
+          <span class="specialty-sub" data-i18n="specialties.s2.sub">Harmonisation & éclat du sourire</span>
+          <p class="specialty-desc" data-i18n="specialties.s2.desc">
+            Facettes dentaires céramiques, éclaircissement professionnel et réhabilitation esthétique du sourire pour un rendu naturel et lumineux.
+          </p>
+        </div>
+
+        <!-- Spécialité 3 : Implantologie -->
+        <div class="specialty-card reveal-on-scroll">
+          <div class="specialty-header">
+            <div class="specialty-icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20"></path>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <span class="specialty-num">03</span>
+          </div>
+          <h3 class="specialty-title" data-i18n="specialties.s3.title">Implantologie</h3>
+          <span class="specialty-sub" data-i18n="specialties.s3.sub">Restauration implantaire durable</span>
+          <p class="specialty-desc" data-i18n="specialties.s3.desc">
+            Remplacement unitaire, multiple ou complet par implants biocompatibles en titane et réhabilitations prothétiques pérennes.
+          </p>
+        </div>
+
+        <!-- Spécialité 4 : Orthodontie -->
+        <div class="specialty-card reveal-on-scroll">
+          <div class="specialty-header">
+            <div class="specialty-icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="0"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="3" y1="15" x2="21" y2="15"></line>
+                <line x1="9" y1="3" x2="9" y2="21"></line>
+                <line x1="15" y1="3" x2="15" y2="21"></line>
+              </svg>
+            </div>
+            <span class="specialty-num">04</span>
+          </div>
+          <h3 class="specialty-title" data-i18n="specialties.s4.title">Orthodontie</h3>
+          <span class="specialty-sub" data-i18n="specialties.s4.sub">Alignement moderne & fonctionnel</span>
+          <p class="specialty-desc" data-i18n="specialties.s4.desc">
+            Correction des malpositions dentaires et des déséquilibres maxillaires chez l'adolescent et l'adulte grâce à des méthodes discrètes.
+          </p>
+        </div>
+
+        <!-- Spécialité 5 : Parodontologie -->
+        <div class="specialty-card reveal-on-scroll">
+          <div class="specialty-header">
+            <div class="specialty-icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22C6.5 22 2 17.5 2 12S6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"></path>
+                <path d="M12 6v6l4 2"></path>
+              </svg>
+            </div>
+            <span class="specialty-num">05</span>
+          </div>
+          <h3 class="specialty-title" data-i18n="specialties.s5.title">Parodontologie</h3>
+          <span class="specialty-sub" data-i18n="specialties.s5.sub">Santé des gencives & soutien</span>
+          <p class="specialty-desc" data-i18n="specialties.s5.desc">
+            Diagnostic, surfaçage radiculaire et traitement des affections gingivales pour préserver les tissus de soutien de la dentition.
+          </p>
+        </div>
+
+        <!-- Spécialité 6 : Soins dentaires pour enfants -->
+        <div class="specialty-card reveal-on-scroll">
+          <div class="specialty-header">
+            <div class="specialty-icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </div>
+            <span class="specialty-num">06</span>
+          </div>
+          <h3 class="specialty-title" data-i18n="specialties.s6.title">Soins dentaires pour enfants</h3>
+          <span class="specialty-sub" data-i18n="specialties.s6.sub">Pédodontie douce & prévention</span>
+          <p class="specialty-desc" data-i18n="specialties.s6.desc">
+            Approche préventive et soins adaptés aux plus jeunes dans un cadre rassurant pour instaurer de bonnes habitudes bucco-dentaires.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. À propos du Dr. Karim Haddad & Notre Approche
+       ======================================================================== -->
+  <section class="doctor-section section-padding" id="doctor">
+    <div class="container">
+      <div class="doctor-grid">
+        <!-- Photo Portrait du Médecin (Strictement Carrée) -->
+        <div class="doctor-photo-wrapper reveal-on-scroll">
+          <div class="doctor-photo-frame">
+            <img src="assets/images/dr-karim-haddad.jpg" alt="Portrait officiel du Dr. Karim Haddad" data-i18n-alt="doctor.photo.alt" width="500" height="540">
+            <div class="doctor-badge-overlay">
+              <div class="doctor-name-card">Dr. Karim Haddad</div>
+              <div class="doctor-title-card" data-i18n="doctor.role">Dr. Karim Haddad — Chirurgien-Dentiste</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Présentation & Notre Approche -->
+        <div class="doctor-content reveal-on-scroll">
+          <span class="section-tag" data-i18n="doctor.tag">Praticien & Philosophie</span>
+          <h2 class="section-title" data-i18n="doctor.title">À propos du Dr. Karim Haddad</h2>
+          
+          <p class="doctor-bio" data-i18n="doctor.p1">
+            Praticien passionné et rigoureux, le Dr. Karim Haddad exerce la dentisterie avec une exigence constante d'excellence, de précision et de respect du bien-être de ses patients.
+          </p>
+          <p class="doctor-bio" data-i18n="doctor.p2">
+            Convaincu qu'une relation de confiance est indispensable à la réussite de tout traitement, il privilégie une approche pédagogique et rassurante, où chaque étape est expliquée avec clarté et transparence.
+          </p>
+
+          <!-- Notre Approche en 3 Étapes -->
+          <div class="approach-block">
+            <h3 class="approach-title" data-i18n="approach.title">Notre approche en 3 étapes</h3>
+            
+            <div class="approach-steps">
+              <!-- Étape 1 : Écouter -->
+              <div class="step-card">
+                <span class="step-num" data-i18n="approach.step1.num">01</span>
+                <h4 class="step-title" data-i18n="approach.step1.title">Écouter</h4>
+                <p class="step-desc" data-i18n="approach.step1.desc">
+                  Comprendre vos attentes, vos antécédents et dissiper toute appréhension lors d'un échange privilégié et bienveillant.
+                </p>
+              </div>
+
+              <!-- Étape 2 : Évaluer -->
+              <div class="step-card">
+                <span class="step-num" data-i18n="approach.step2.num">02</span>
+                <h4 class="step-title" data-i18n="approach.step2.title">Évaluer</h4>
+                <p class="step-desc" data-i18n="approach.step2.desc">
+                  Établir un bilan bucco-dentaire complet et rigoureux grâce à des examens cliniques et d'imagerie précis.
+                </p>
+              </div>
+
+              <!-- Étape 3 : Accompagner -->
+              <div class="step-card">
+                <span class="step-num" data-i18n="approach.step3.num">03</span>
+                <h4 class="step-title" data-i18n="approach.step3.title">Accompagner</h4>
+                <p class="step-desc" data-i18n="approach.step3.desc">
+                  Co-construire un plan de traitement clair, sur-mesure et vous guider à chaque étape vers un résultat pérenne.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. L'Expérience AURORA (Mise en page asymétrique)
+       ======================================================================== -->
+  <section class="experience-section section-padding" id="experience">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag" data-i18n="experience.tag">Excellence & Sérénité</span>
+        <h2 class="section-title" data-i18n="experience.title">L'expérience AURORA</h2>
+        <p class="section-desc" data-i18n="experience.subtitle">
+          Une prise en charge pensée dans les moindres détails pour allier confort, rigueur clinique et sérénité.
+        </p>
+      </div>
+
+      <div class="experience-grid">
+        <!-- Pilier 1 -->
+        <div class="experience-pillar reveal-on-scroll">
+          <div class="pillar-badge" data-i18n="experience.p1.num">A</div>
+          <h3 class="pillar-title" data-i18n="experience.p1.title">Environnement pensé pour le confort</h3>
+          <p class="pillar-desc" data-i18n="experience.p1.desc">
+            Espaces lumineux, ambiance apaisante et fauteuils ergonomiques de dernière génération pour vous offrir un moment de soin en toute quiétude.
+          </p>
+        </div>
+
+        <!-- Pilier 2 (Mis en avant) -->
+        <div class="experience-pillar featured reveal-on-scroll">
+          <div class="pillar-badge" data-i18n="experience.p2.num">B</div>
+          <h3 class="pillar-title" data-i18n="experience.p2.title">Prise en charge personnalisée</h3>
+          <p class="pillar-desc" data-i18n="experience.p2.desc">
+            Chaque patient est unique. Nous concevons des solutions thérapeutiques adaptées à votre morphologie, vos impératifs et vos souhaits esthétiques.
+          </p>
+        </div>
+
+        <!-- Pilier 3 -->
+        <div class="experience-pillar reveal-on-scroll">
+          <div class="pillar-badge" data-i18n="experience.p3.num">C</div>
+          <h3 class="pillar-title" data-i18n="experience.p3.title">Communication claire et transparente</h3>
+          <p class="pillar-desc" data-i18n="experience.p3.desc">
+            Explications pas-à-pas, devis limpides et conseils de prévention sur-mesure pour vous rendre pleinement acteur de votre santé dentaire.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. Résultats / Avant-après (Démonstrateur Interactif & Cadrage Net)
+       ======================================================================== -->
+  <section class="results-section section-padding" id="results">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag" data-i18n="results.tag">Cas Clinique Démonstratif</span>
+        <h2 class="section-title" data-i18n="results.title">Résultats & transformations</h2>
+        <p class="section-desc" data-i18n="results.subtitle">
+          Exemple visuel de réhabilitation globale alliant précision clinique et harmonie du sourire.
+        </p>
+      </div>
+
+      <div class="results-layout">
+        <!-- Visualiseur Avant / Après Interactif (Strictement Carré) -->
+        <div class="before-after-card reveal-on-scroll">
+          <div class="before-after-viewbox">
+            <img src="assets/images/before-after-case.jpg" id="before-after-img" alt="Cas de réhabilitation esthétique du sourire avant et après" width="600" height="600">
+          </div>
+          
+          <div class="before-after-controls">
+            <div class="view-toggle-btns">
+              <button class="view-btn active" data-view="all">Vue comparative</button>
+              <button class="view-btn" data-view="before" data-i18n="results.before.label">Avant traitement</button>
+              <button class="view-btn" data-view="after" data-i18n="results.after.label">Après traitement</button>
+            </div>
+            <span class="badge-mini" style="font-size: 0.75rem; color: var(--text-muted);" data-i18n="results.badge">Cas clinique de démonstration</span>
+          </div>
+        </div>
+
+        <!-- Détails Cliniques du Cas -->
+        <div class="results-info reveal-on-scroll">
+          <span class="results-case-tag" data-i18n="results.tag">Cas Clinique Démonstratif</span>
+          <h3 class="results-case-title" data-i18n="results.case.title">Réhabilitation esthétique & fonctionnelle</h3>
+          <p class="results-case-desc" data-i18n="results.case.desc">
+            Restauration complète de l'arcade supérieure et inférieure : harmonisation des teintes, correction des usures et équilibrage occlusal pour un résultat naturel et durable.
+          </p>
+
+          <div class="results-features-list">
+            <div class="results-feature-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Préservation maximale des structures dentaires saines</span>
+            </div>
+            <div class="results-feature-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Biomatériaux céramiques de haute translucidité</span>
+            </div>
+            <div class="results-feature-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Harmonie du sourire intégrée à la dynamique faciale</span>
+            </div>
+          </div>
+
+          <a href="#appointment" class="btn btn-primary" data-open-modal="appointment" style="align-self: flex-start;">
+            <span data-i18n="hero.btn.book">Prendre rendez-vous</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. Notre Cabinet (Galerie Mosaïque & Visuels 100% Carrés)
+       ======================================================================== -->
+  <section class="cabinet-section section-padding" id="cabinet">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag" data-i18n="cabinet.tag">Les Lieux</span>
+        <h2 class="section-title" data-i18n="cabinet.title">Notre cabinet</h2>
+        <p class="section-desc" data-i18n="cabinet.subtitle">
+          Un plateau technique contemporain, lumineux et conçu pour des soins dans des conditions d'hygiène et de confort irréprochables.
+        </p>
+      </div>
+
+      <!-- Mosaïque avec Coins STRICTEMENT Carrés -->
+      <div class="cabinet-mosaic reveal-on-scroll">
+        <!-- V1 : Fauteuil et salle de soins principale -->
+        <div class="mosaic-card col-8">
+          <img src="assets/images/cabinet-operatory.jpg" alt="Salle de soins principale du Cabinet Dentaire AURORA" width="800" height="500">
+          <div class="mosaic-overlay">
+            <h4 class="mosaic-title" data-i18n="cabinet.img1.title">Salle de soins principale</h4>
+            <span class="mosaic-sub" data-i18n="cabinet.img1.sub">Fauteuil ergonomique & technologie de pointe</span>
+          </div>
+        </div>
+
+        <!-- V2 : Prise en charge chirurgicale -->
+        <div class="mosaic-card col-4">
+          <img src="assets/images/dr-surgery.jpg" alt="Intervention chirurgicale au cabinet" width="400" height="240">
+          <div class="mosaic-overlay">
+            <h4 class="mosaic-title" data-i18n="cabinet.img2.title">Intervention chirurgicale</h4>
+            <span class="mosaic-sub" data-i18n="cabinet.img2.sub">Rigueur opératoire & protocoles aseptiques</span>
+          </div>
+        </div>
+
+        <!-- V3 : Plateau technique et équipements -->
+        <div class="mosaic-card col-4">
+          <img src="assets/images/cabinet-operatory.jpg" style="object-position: right center;" alt="Plateau technique moderne" width="400" height="240">
+          <div class="mosaic-overlay">
+            <h4 class="mosaic-title" data-i18n="cabinet.img3.title">Plateau technique</h4>
+            <span class="mosaic-sub" data-i18n="cabinet.img3.sub">Équipements modernes de diagnostic</span>
+          </div>
+        </div>
+
+        <!-- V4 : Espace de consultation & échange -->
+        <div class="mosaic-card col-6">
+          <img src="assets/images/dr-karim-haddad.jpg" style="object-position: center top;" alt="Espace consultation avec le praticien" width="600" height="240">
+          <div class="mosaic-overlay">
+            <h4 class="mosaic-title" data-i18n="cabinet.img4.title">Espace consultation</h4>
+            <span class="mosaic-sub" data-i18n="cabinet.img4.sub">Cadre lumineux & serein</span>
+          </div>
+        </div>
+
+        <!-- V5 : Bloc opératoire & précision -->
+        <div class="mosaic-card col-6">
+          <img src="assets/images/dr-surgery.jpg" style="object-position: center center;" alt="Bloc opératoire et soins" width="600" height="240">
+          <div class="mosaic-overlay">
+            <h4 class="mosaic-title" data-i18n="cabinet.img2.title">Intervention chirurgicale</h4>
+            <span class="mosaic-sub" data-i18n="cabinet.img2.sub">Rigueur opératoire & protocoles aseptiques</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Légende discrète obligatoire -->
+      <p class="cabinet-disclaimer reveal-on-scroll" data-i18n="cabinet.disclaimer">
+        Images de démonstration — projet fictif.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. Rendez-vous (Bannière d'action & 3 Boutons)
+       ======================================================================== -->
+  <section class="appointment-section section-padding" id="appointment">
+    <div class="container">
+      <div class="appointment-wrapper reveal-on-scroll">
+        <span class="section-tag" style="background: rgba(255,255,255,0.12); color: #FFFFFF; border-inline-start-color: var(--brand-teal);" data-i18n="appointment.tag">Consultation</span>
+        <h2 class="appointment-title" data-i18n="appointment.title">Prenons soin de votre sourire.</h2>
+        <p class="appointment-text" data-i18n="appointment.text">
+          Notre équipe vous accueille avec professionnalisme et bienveillance pour répondre à vos besoins et bâtir ensemble votre plan de traitement.
+        </p>
+
+        <div class="appointment-actions">
+          <!-- Bouton 1 : Demander un rendez-vous (Modale) -->
+          <button class="btn btn-primary" style="background-color: #FFFFFF; color: var(--bg-navy-deep);" data-open-modal="appointment">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="0" ry="0"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span data-i18n="appointment.btn.request">Demander un rendez-vous</span>
+          </button>
+
+          <!-- Bouton 2 : Appeler le cabinet -->
+          <a href="tel:+21600000002" class="btn btn-outline-white">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span data-i18n="appointment.btn.call">Appeler le cabinet</span>
+          </a>
+
+          <!-- Bouton 3 : WhatsApp -->
+          <a href="https://wa.me/21600000002" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.044c.101-.116.433-.506.549-.68.116-.174.231-.145.39-.087s1.011.477 1.184.564c.173.087.289.129.332.202.043.073.043.419-.101.824z"/>
+            </svg>
+            <span data-i18n="appointment.btn.whatsapp">Écrire sur WhatsApp</span>
+          </a>
+        </div>
+
+        <div class="appointment-contacts">
+          <div class="contact-pill-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span data-i18n="appointment.info.phone">+216 00 000 002</span>
+          </div>
+          <div class="contact-pill-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span data-i18n="appointment.info.email">contact@aurora-dentaire.example</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       9. Horaires d'Ouverture
+       ======================================================================== -->
+  <section class="hours-section section-padding" id="hours">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag" data-i18n="hours.tag">Disponibilités</span>
+        <h2 class="section-title" data-i18n="hours.title">Horaires d'ouverture</h2>
+        <p class="section-desc" data-i18n="hours.subtitle">
+          Consultations sur rendez-vous pour vous garantir une prise en charge ponctuelle et dédiée.
+        </p>
+      </div>
+
+      <div class="hours-container-box reveal-on-scroll">
+        <!-- Statut d'Ouverture en Direct -->
+        <div class="hours-top-status">
+          <span style="font-weight: 700; color: var(--text-primary);" data-i18n="hours.title">Horaires d'ouverture</span>
+          <div class="status-indicator open" id="clinic-live-status">
+            <span class="status-indicator-dot"></span>
+            <span id="clinic-status-text" data-i18n="hours.status.open">Ouvert actuellement</span>
+          </div>
+        </div>
+
+        <!-- Tableau des Horaires -->
+        <table class="hours-table">
+          <tbody>
+            <tr data-day="1">
+              <td class="day-col" data-i18n="hours.mon">Lundi</td>
+              <td class="time-col" data-i18n="hours.slot.standard">09:00 – 18:00</td>
+            </tr>
+            <tr data-day="2">
+              <td class="day-col" data-i18n="hours.tue">Mardi</td>
+              <td class="time-col" data-i18n="hours.slot.standard">09:00 – 18:00</td>
+            </tr>
+            <tr data-day="3">
+              <td class="day-col" data-i18n="hours.wed">Mercredi</td>
+              <td class="time-col" data-i18n="hours.slot.wed">09:00 – 13:00</td>
+            </tr>
+            <tr data-day="4">
+              <td class="day-col" data-i18n="hours.thu">Jeudi</td>
+              <td class="time-col" data-i18n="hours.slot.standard">09:00 – 18:00</td>
+            </tr>
+            <tr data-day="5">
+              <td class="day-col" data-i18n="hours.fri">Vendredi</td>
+              <td class="time-col" data-i18n="hours.slot.fri">09:00 – 17:00</td>
+            </tr>
+            <tr data-day="6">
+              <td class="day-col" data-i18n="hours.sat">Samedi</td>
+              <td class="time-col" data-i18n="hours.slot.sat">Sur rendez-vous</td>
+            </tr>
+            <tr data-day="0">
+              <td class="day-col" data-i18n="hours.sun">Dimanche</td>
+              <td class="time-col" style="color: var(--text-muted);" data-i18n="hours.slot.sun">Fermé</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="hours-footer-note" data-i18n="hours.note">
+          Urgences reçues sur appel préalable selon disponibilités.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       10. Localisation (Tunis, Tunisie & Carte Stylisée)
+       ======================================================================== -->
+  <section class="location-section section-padding" id="location">
+    <div class="container">
+      <div class="location-layout">
+        <!-- Informations d'Accès -->
+        <div class="location-card reveal-on-scroll">
+          <span class="section-tag" data-i18n="location.tag">Accès & Situation</span>
+          <h2 class="location-title" data-i18n="location.title">Localisation du cabinet</h2>
+          
+          <p class="location-text" data-i18n="location.text">
+            Cabinet situé à Tunis — adresse exacte communiquée lors de la prise de rendez-vous.
+          </p>
+
+          <div class="location-details">
+            <div class="loc-detail-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <strong data-i18n="location.city">Tunis, Tunisie</strong>
+            </div>
+            <div class="loc-detail-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="0" ry="0"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+              <span>Accès aisé • Stationnement à proximité</span>
+            </div>
+          </div>
+
+          <a href="https://maps.google.com/?q=Tunis,Tunisia" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+            </svg>
+            <span data-i18n="location.btn">Voir l'itinéraire</span>
+          </a>
+        </div>
+
+        <!-- Carte Leaflet Interactive (Tons Clairs Médicaux) -->
+        <div class="map-frame reveal-on-scroll">
+          <div class="map-badge-tag" data-i18n="location.map.caption">Cabinet Dentaire AURORA • Tunis</div>
+          <div id="map-view"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       11. Foire Aux Questions (FAQ Accordéon)
+       ======================================================================== -->
+  <section class="faq-section section-padding" id="faq">
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag" data-i18n="faq.tag">Réponses & Conseils</span>
+        <h2 class="section-title" data-i18n="faq.title">Foire aux questions</h2>
+        <p class="section-desc" data-i18n="faq.subtitle">
+          Retrouvez les réponses aux interrogations les plus fréquentes pour préparer votre visite en toute sérénité.
+        </p>
+      </div>
+
+      <div class="faq-accordion reveal-on-scroll">
+        <!-- Question 1 -->
+        <div class="faq-item active">
+          <button class="faq-trigger" aria-expanded="true">
+            <span data-i18n="faq.q1">Comment se déroule la première consultation ?</span>
+            <span class="faq-icon-indicator">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              <p class="faq-answer" data-i18n="faq.a1">
+                La première consultation est un moment d'échange privilégié. Nous réalisons un bilan bucco-dentaire approfondi, complété si nécessaire par une radiographie. Nous écoutons vos souhaits, répondons à vos questions et vous présentons les options de traitement adaptées, avec un devis clair et transparent, sans aucun engagement.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span data-i18n="faq.q2">Proposez-vous des soins sans douleur ?</span>
+            <span class="faq-icon-indicator">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              <p class="faq-answer" data-i18n="faq.a2">
+                Absolument. Nous mettons en œuvre des techniques d'anesthésie locale modernes, progressives et hautement efficaces. Notre approche douce et attentionnée prend en compte votre sensibilité pour que chaque séance se déroule dans un confort total et sans appréhension.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span data-i18n="faq.q3">Comment prendre rendez-vous au cabinet ?</span>
+            <span class="faq-icon-indicator">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              <p class="faq-answer" data-i18n="faq.a3">
+                Vous pouvez solliciter un rendez-vous en quelques clics via notre formulaire en ligne, nous contacter par téléphone au +216 00 000 002 ou nous écrire directement par WhatsApp. Nous vous recontacterons dans les meilleurs délais pour confirmer l'horaire qui vous convient.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span data-i18n="faq.q4">Quelles sont les normes d'hygiène et de stérilisation appliquées ?</span>
+            <span class="faq-icon-indicator">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              <p class="faq-answer" data-i18n="faq.a4">
+                L'hygiène et l'asepsie sont au cœur de nos priorités. Tous nos instruments réutilisables suivent une chaîne de stérilisation rigoureuse en autoclave de classe B avec traçabilité informatique. Les consommables sont à usage unique et l'espace de soin est scrupuleusement désinfecté entre chaque patient selon les normes médicales les plus strictes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       12. Contact / Footer
+       ======================================================================== -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Marque & Philosophie -->
+        <div class="footer-brand">
+          <div class="logo-main">AURORA<span>.</span></div>
+          <div class="logo-sub" data-i18n="site.tagline">Cabinet Dentaire</div>
+          <p class="footer-slogan" data-i18n="footer.desc">
+            Cabinet dentaire d'excellence à Tunis, alliant rigueur médicale, technologies contemporaines et confort d'écoute.
+          </p>
+        </div>
+
+        <!-- Navigation Rapide -->
+        <div class="footer-col">
+          <h4 class="footer-col-title" data-i18n="footer.nav.title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#hero" data-i18n="nav.home">Accueil</a></li>
+            <li><a href="#specialties" data-i18n="nav.specialties">Spécialités</a></li>
+            <li><a href="#doctor" data-i18n="nav.doctor">Médecin</a></li>
+            <li><a href="#cabinet" data-i18n="nav.clinic">Cabinet</a></li>
+            <li><a href="#appointment" data-i18n="nav.appointment">Rendez-vous</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Coordonnées Démo -->
+        <div class="footer-col">
+          <h4 class="footer-col-title" data-i18n="footer.contact.title">Coordonnées</h4>
+          <ul class="footer-contacts-list">
+            <li class="footer-contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>+216 00 000 002</span>
+            </li>
+            <li class="footer-contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>contact@aurora-dentaire.example</span>
+            </li>
+            <li class="footer-contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <span>aurora-dentaire.example</span>
+            </li>
+            <li class="footer-contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span data-i18n="location.city">Tunis, Tunisie</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Résumé Horaires -->
+        <div class="footer-col">
+          <h4 class="footer-col-title" data-i18n="footer.hours.title">Horaires résumés</h4>
+          <p class="footer-desc" style="margin-bottom: 1rem;" data-i18n="footer.hours.summary">
+            Lun – Jeu : 09h–18h (Mer 13h)<br>
+            Ven : 09h–17h | Sam : sur RDV
+          </p>
+          <a href="#hours" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.8125rem;" data-i18n="nav.hours">
+            Voir le tableau complet
+          </a>
+        </div>
+      </div>
+
+      <!-- Bas de page & Mention Démo -->
+      <div class="footer-bottom">
+        <div class="footer-demo-notice" data-i18n="footer.demo.notice">
+          Site de démonstration — Tunis, Tunisie. Projet fictif à vocation de portfolio. Aucune information médicale réelle ni tarif contractuel.
+        </div>
+        <div class="footer-copyright" data-i18n="footer.copyright">
+          © 2026 Cabinet Dentaire AURORA — Tous droits réservés.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       Modale Interactive de Prise de Rendez-vous
+       ======================================================================== -->
+  <div class="modal-overlay" id="appointment-modal" aria-hidden="true" role="dialog">
+    <div class="modal-card">
+      <button class="modal-close-btn modal-close-trigger" aria-label="Fermer la fenêtre">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <h3 class="modal-title" data-i18n="modal.title">Demande de rendez-vous</h3>
+      <p class="modal-subtitle" data-i18n="modal.subtitle">
+        Complétez les informations ci-dessous. Notre équipe vous recontactera rapidement pour valider votre créneau.
+      </p>
+
+      <form class="booking-form" id="booking-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-i18n="modal.field.name">Nom et prénom *</label>
+            <input type="text" class="form-input" required data-i18n-placeholder="modal.field.name.placeholder" placeholder="Ex. Sarah Ben Salem">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="modal.field.phone">Numéro de téléphone *</label>
+            <input type="tel" class="form-input" required data-i18n-placeholder="modal.field.phone.placeholder" placeholder="+216 -- --- ---">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-i18n="modal.field.email">Adresse e-mail</label>
+          <input type="email" class="form-input" data-i18n-placeholder="modal.field.email.placeholder" placeholder="votre.email@exemple.com">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-i18n="modal.field.service">Motif de consultation *</label>
+          <select class="form-select" required>
+            <option value="" disabled selected data-i18n="modal.field.service.select">Sélectionnez une spécialité...</option>
+            <option value="1" data-i18n="modal.service.opt1">Première consultation / Bilan général</option>
+            <option value="2" data-i18n="modal.service.opt2">Soins conservateurs / Caries / Détartrage</option>
+            <option value="3" data-i18n="modal.service.opt3">Esthétique dentaire (Facettes / Blanchiment)</option>
+            <option value="4" data-i18n="modal.service.opt4">Implantologie & Chirurgie</option>
+            <option value="5" data-i18n="modal.service.opt5">Orthodontie</option>
+            <option value="6" data-i18n="modal.service.opt6">Parodontologie (Gencives)</option>
+            <option value="7" data-i18n="modal.service.opt7">Soins pour enfants (Pédodontie)</option>
+            <option value="8" data-i18n="modal.service.opt8">Autre demande</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-i18n="modal.field.date">Date souhaitée</label>
+            <input type="date" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="modal.field.time">Créneau préféré</label>
+            <select class="form-select">
+              <option value="morning" data-i18n="modal.time.morning">Matinée (09h00 – 13h00)</option>
+              <option value="afternoon" data-i18n="modal.time.afternoon">Après-midi (14h00 – 18h00)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-i18n="modal.field.message">Précisions ou remarques</label>
+          <textarea class="form-textarea" data-i18n-placeholder="modal.field.message.placeholder" placeholder="Indiquez toute précision utile pour votre visite..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close-trigger" data-i18n="modal.btn.cancel">Annuler</button>
+          <button type="submit" class="btn btn-primary" data-i18n="modal.btn.submit">Confirmer la demande</button>
+        </div>
+      </form>
+
+      <!-- Message de confirmation démo -->
+      <div class="modal-success-state" id="modal-success-state">
+        <div class="modal-success-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h4 class="modal-title" style="margin-bottom: 0.5rem;" data-i18n="modal.success.title">Demande envoyée !</h4>
+        <p class="modal-subtitle" data-i18n="modal.success.desc">
+          Merci. Votre demande de rendez-vous a bien été enregistrée (mode démonstration). Notre équipe vous recontactera.
+        </p>
+        <button type="button" class="btn btn-primary modal-close-trigger" data-i18n="modal.success.close">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
